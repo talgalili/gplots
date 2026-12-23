@@ -228,7 +228,6 @@ heatmap.2 <- function (x,
   else if(!isTRUE(Rowv))
     {
       rowInd <- nr:1
-      ddr <- as.dendrogram(hclust(dist(diag(nr))))
     }
   else
     {
@@ -248,7 +247,7 @@ heatmap.2 <- function (x,
   else if(identical(Colv, "Rowv")) {
     if(nr != nc)
       stop('Colv = "Rowv" but nrow(x) != ncol(x)')
-    if(exists("ddr"))
+    if(exists("ddr", inherits = FALSE))
       {
         ddc <- ddr
         colInd <- order.dendrogram(ddc)
@@ -280,7 +279,6 @@ heatmap.2 <- function (x,
   else if(!isTRUE(Colv))
     {
       colInd <- 1:nc
-      ddc <- as.dendrogram(hclust(dist(diag(nc))))
     }
   else
     {
@@ -424,7 +422,7 @@ heatmap.2 <- function (x,
   if(revC)
     { ## x columns reversed
       iy <- nr:1
-      if(exists("ddr"))
+      if(exists("ddr", inherits = FALSE))
         ddr <- rev(ddr)
       x <- x[,iy]
       cellnote <- cellnote[,iy]
@@ -436,9 +434,9 @@ heatmap.2 <- function (x,
         axes = FALSE, xlab = "", ylab = "", col=col, breaks=breaks,
         ...)
   retval$carpet <- x
-  if(exists("ddr"))
+  if(exists("ddr", inherits = FALSE))
     retval$rowDendrogram <- ddr
-  if(exists("ddc"))
+  if(exists("ddc", inherits = FALSE))
     retval$colDendrogram <- ddc
   retval$breaks <- breaks
   retval$col <- col
@@ -609,7 +607,7 @@ heatmap.2 <- function (x,
 
   ## the two dendrograms :
   par(mar = c(margins[1], 0, 0, 0))
-  if( dendrogram %in% c("both","row") )
+  if( dendrogram %in% c("both","row") && exists("ddr", inherits = FALSE) )
     {
         flag <- try(
             plot.dendrogram(ddr, horiz = TRUE, axes = FALSE, yaxs = "i", leaflab = "none")
@@ -626,7 +624,7 @@ heatmap.2 <- function (x,
 
   par(mar = c(0, 0, if(!is.null(main)) 5 else 0, margins[2]))
 
-  if( dendrogram %in% c("both","column") )
+  if( dendrogram %in% c("both","column") && exists("ddc", inherits = FALSE) )
     {
         flag <- try(
             plot.dendrogram(ddc, axes = FALSE, xaxs = "i", leaflab = "none")
